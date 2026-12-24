@@ -37,29 +37,30 @@ In contrast, a consumption-based emissions inventory (CBEI) attributes emissions
 A city with ambitious municipal climate goals, including a target of net-zero emissions by 2045 [@city_of_berkeley_2009], Berkeley may typically perform well on standard production-based inventories due to its lack of heavy industry [@dinkelspiel_2019]. However, its affluent population, high cost of living, and significant income inequality suggest that consumption-driven emissions may tell a different story. By focusing on this specific municipality, this project aims to reveal the 'hidden' carbon footprint of a wealthy, post-industrial city and demonstrate how consumption-based metrics can inform more equitable local climate policy. 
 
 ## Scope 
-This project measures emissions at the ZIP code level. Household consumption behavior is modeled using area-level averages, rather than direct observations. This design imposes standard ecological inference constraints: the findings of this analysis describe differences across areas, not individual households. Additionally, this project excludes ZIP code 94720, since this area encompasses the University of California, Berkeley campus and lacks household-level data. 
+This project measures emissions at the ZIP code level. Household consumption behavior is modeled using area-level averages. This design imposes standard ecological inference constraints: the findings of this analysis describe differences across areas and cannot be applied to individual households. Additionally, this project excludes ZIP code 94720, since this area encompasses the University of California, Berkeley campus and lacks household-level data. 
 
-Researchers such as the UC Berkeley CoolClimate Network employ **Environmentally-Extended Input-Output (EEIO)** models to derive lifecycle emission factors. These models require complex national economic supply-chain matrices to calculate the carbon intensity of every dollar spent in the economy. As this project focuses on the spatial distribution of emissions, the full EEIO model was not replicated. Instead, established intensity factors were adopted and applied to local demographic data.
+Researchers such as the UC Berkeley CoolClimate Network employ **Environmentally-Extended Input-Output (EEIO)** models to derive lifecycle emission factors. These models require complex national economic supply-chain matrices to calculate the carbon intensity of every dollar spent in the economy. As this project focuses on the spatial distribution of emissions, the full EEIO model was not replicated. Instead, intensity factors were estimated from published research and applied to local demographic data.
 
 ### ZIP-Level Emissions Estimation Model
 
-The estimation methodology functions as a mapping process. For a given ZIP code $z$, estimated total household emissions $E_z$ are calculated as a function of the area’s median income $I_z$. A mapping function $M(I_z)$ assigns the ZIP code to a specific income bracket $b$. Total emissions are then derived by summing the product of bracket-specific expenditures and carbon intensities across all consumption categories $k$:
+The estimation methodology functions as a mapping process. For a given ZIP code $z$, a mapping function $M(I_z)$ assigns the ZIP code to a national income bracket $b$ based on the area’s median household income $I_z$. Emissions per household are the sum, across consumption categories $k$, of average spending in that bracket multiplied by the carbon intensity of each category. Scaling by the number of households $H_z$ gives total emissions $E_z$:
 
 $$
-E_z = \sum_{k} \left( C_{b,k} \cdot \beta_k \right)
+E_z = H_z \sum_{k} \left( C_{b,k} \cdot \beta_k \right)
 $$
 
 Where:
 
 * $I_z$ represents the median household income for ZIP code $z$.
 * $b = M(I_z)$ denotes the specific income bracket corresponding to that median income.
-* $C_{b,k}$ is the average expenditure (share of wallet) for consumption category $k$ within income bracket $b$.
-* $\beta_k$ is the carbon intensity (emission factor) associated with category $k$.
+* $C_{b,k}$ is the average annual expenditure, in dollars, on consumption category $k$ by households in income bracket $b$.
+* $\beta_k$ is the carbon intensity (kg CO~2~e per dollar) of category $k$: 0.55 for transportation, 0.45 for food, 0.40 for goods, 0.30 for housing, and 0.20 for services.
+* $H_z$ is the number of households in ZIP code $z$. Per capita estimates divide $E_z$ by total population.
 
 ## Data and Variables
-This project sources demographic data from the 5-year estimates of the American Community Survey (ACS) as of 2022 [@us_census_bureau_2022]. ZIP Code Tabulation Areas (ZTCAs) represent conventional ZIP codes and provide geographic data. Other variables utilized are median household income, number of households, and total population. 
+This project sources demographic data from the 5-year estimates of the American Community Survey (ACS) as of 2022 [@us_census_bureau_2022]. ZIP Code Tabulation Areas (ZCTAs) represent conventional ZIP codes and provide geographic data. Other variables utilized are median household income, number of households, and total population. 
 
-Household-level consumption data was sourced from the Consumer Expenditure Survey (CES) by the Bureau of Labor Statistics (BLS) [@bureau_of_labor_statistics_2025]. These data reported the national average household expenditures by income bracket, reflecting household-level consumption. Thus, spending patterns are assumed to vary along with income. 
+Household-level consumption data was sourced from the 2022 Consumer Expenditure Survey (CES), Table 1203, by the Bureau of Labor Statistics (BLS) [@bureau_of_labor_statistics_2025]. These data report national average household expenditures by income bracket. Thus, spending patterns are assumed to vary along with income. Pension and Social Security contributions, cash contributions, and household utilities other than gas and electricity are not included.
 
 Emissions intensity data was estimated using research by the Coolclimate Lab at UC Berkeley [@jones_kammen_2011] and the Center for Sustainable Systems at UMichigan [@center_for_sustainable_systems_2017]. These data reflect upstream supply-chain emissions associated with household consumption of five different categories: transportation, food, housing, goods, and services. 
 
@@ -67,30 +68,34 @@ Emissions intensity data was estimated using research by the Coolclimate Lab at 
 
 To demonstrate the utility of the estimation methodology, the model was applied to nine ZIP codes within Berkeley, California. The following results illustrate the model's capacity to capture aggregate consumption profiles, spatial heterogeneity, and sectoral drivers of emissions.
 
-**Figure 1** presents the aggregate consumption based emissions inventory (CBEI) for the modeled area. The analysis identifies **Transportation (28%)** and **Housing (25.3%)** as the primary drivers of the local carbon footprint, cumulatively accounting for over half of total household emissions. Food consumption constitutes the third largest share (19.4%), a wedge driven largely by the carbon intensity of animal based products rather than transport distance.
+**Figure 1** presents the aggregate consumption based emissions inventory (CBEI) for the modeled area. **Transportation (33.1%)** and **Housing (22.3%)** are the largest categories, together accounting for just over half of total household emissions. Food is the third largest (20.7%), followed by goods (14.3%) and services (9.6%).
 
-![**Aggregate sectoral breakdown of consumption based emissions across all modeled Berkeley households.**](pie_chart.png) 
+![**Aggregate sectoral breakdown of consumption based emissions across all modeled Berkeley households.**](category_shares.png) 
 
-When these estimates are projected into space, significant heterogeneity emerges. As shown in **Figure 2**, modeled per capita emissions vary by a factor of four across the city. The lowest footprints are concentrated in dense, transit rich neighborhoods such as **94704** (Downtown/Southside), where estimates average approximately 5,200 kg CO2e per capita. In contrast, emissions peak in the lower density hillside communities of **94708**, reaching nearly 24,000 kg CO2e per capita.
+Modeled per capita emissions vary by a factor of three across the city, as shown in **Figure 2**. The lowest estimate is for **94704** (Downtown/Southside), at approximately 5,700 kg CO~2~e per capita. The highest is for **94708** (the Hills), at approximately 16,700 kg CO~2~e per capita. The population-weighted average is approximately 10,200 kg CO~2~e.
 
 ![**Spatial variation in estimated per capita carbon footprints by ZIP code.**](choropleth.png)
 
-**Figure 3** decomposes these disparities to identify the specific drivers of high emission neighborhoods. The chart displays sectoral deviations from the citywide average. While consumption of goods and services grows linearly with income across all ZIP codes, the highest emitting neighborhoods are distinguished by disproportionate deviations in **Transportation** and **Housing**. This output suggests that the carbon gap is not driven solely by discretionary spending, but also by structural differences in the built environment, specifically vehicle dependence and home energy intensity. These findings suggest that efforts to lower city-wide emissions must address both consumer preferences and infrastructural gaps within the city. 
+**Figure 3** decomposes these differences by category. The category mix is similar everywhere: housing and transportation make up 54 to 56% of emissions in every ZIP code, so they account for a similar share of the gaps between them. Two factors drive the difference in per capita totals. Average household emissions are about 2.4 times higher in 94708 than in 94704, reflecting the higher spending of its income bracket, and households in 94708 are smaller (2.6 residents per household compared with 3.2). Because income determines each ZIP code’s spending profile, the relationship between income and emissions is an assumption of the model.
 
 ![**Sectoral contributions to emissions deviations relative to the Berkeley citywide average.**](distance_mean.png){#fig-bar width=100%}
 
 
 ## Project Limitations
 
+**No Built Environment Variables:** Home age, housing density, and transit access are not inputs to the model. The results therefore cannot show how much these factors contribute to differences between neighborhoods.
+
 **Income-Based Consumption Mapping:** Household consumption patterns are inferred by assigning each ZIP code to a national income bracket based on reported median household income. This approach assumes that the median is a representative measure for every household, and that households with similar incomes exhibit similar average expenditure shares across locations. In practice, both are untrue. There may be significant intra-neighborhood heterogeneity in income, and consumption behavior may vary within income groups themselves due to differences in housing markets, transportation infrastructure, local prices, and consumer preferences. As a result, estimated consumption profiles should not be interpreted as direct observations of household behavior. 
 
 Household microdata would provide a more robust framework to understand consumer behaviour and consumption-based emissions. In this project, all estimates are constructed using area-level aggregates and modeled averages. As a result, within-ZIP heterogeneity in income, household size, and consumption behavior is excluded from the analysis. 
 
-**Use of National Average Expenditure Data:** Household expenditure shares are sourced from national averages reported in the Consumer Expenditure Survey. These averages may not reflect local consumption patterns in high-cost urban areas such as Berkeley. In particular, the CES does not capture regional price variation or city-specific differences in access to goods and services. Consequently, modeled expenditures may diverge from actual local spending, especially for housing and transportation.
+**Use of National Average Expenditure Data:** Household expenditures are sourced from national averages reported in the Consumer Expenditure Survey. These averages may not reflect local consumption patterns in high-cost urban areas such as Berkeley. In particular, the CES does not capture regional price variation or city-specific differences in access to goods and services. Consequently, modeled expenditures may diverge from actual local spending, especially for housing and transportation.
 
-**Emissions Intensity Assumptions:** Emissions intensities are estimated from secondary research and represent average upstream supply-chain emissions per dollar of expenditure. Actual emissions associated with specific goods or services may vary substantially depending on production methods, sourcing, and energy mixes. As such, category-level emissions should be interpreted as rough approximations. 
+**Household Size:** The population of 94704 likely includes students in group housing, who are not counted in the number of households. This raises its residents-per-household figure and lowers its per capita estimate.
 
-**Utilization of ZTCAs:** ZIP Code Tabulation Areas (ZCTAs) are used to approximate conventional ZIP codes. ZCTAs may not perfectly align with residents’ lived experiences or with administrative boundaries relevant for policy implementation. Spatial aggregation at the ZIP-code level may therefore also mask variation within neighborhoods.
+**Emissions Intensity Assumptions:** Each category uses a single intensity for all of its items. Emissions intensities are estimated from secondary research and represent average upstream supply-chain emissions per dollar of expenditure. Actual emissions associated with specific goods or services may vary substantially depending on production methods, sourcing, and energy mixes. As such, category-level emissions should be interpreted as rough approximations. 
+
+**Utilization of ZCTAs:** ZIP Code Tabulation Areas (ZCTAs) are used to approximate conventional ZIP codes. ZCTAs may not perfectly align with residents’ lived experiences or with administrative boundaries relevant for policy implementation. Spatial aggregation at the ZIP-code level may therefore also mask variation within neighborhoods.
 
 ## Interpretation and Policy Use
 This analysis was conducted as an independent personal project intended to demonstrate technical proficiency in spatial analysis, data visualization, and reproducible reporting. It represents an academic exercise for skill development rather than a formal institutional policy evaluation.
@@ -109,12 +114,12 @@ This project serves as a proof-of-concept for spatially explicit consumption-bas
 
 ## Conclusion
 
-This project demonstrates that municipal carbon accounting must extend beyond geographic boundaries to fully capture the climate impact of a community. By constructing a consumption-based inventory for Berkeley, California, this analysis reveals that local emissions are significantly driven by both infrastructural gaps and consumer lifestyle choices. 
+This project demonstrates how municipal carbon accounting can extend beyond geographic boundaries. By constructing a consumption-based inventory for Berkeley, California, it estimates how differences in household spending alone would separate neighborhood carbon footprints.
 
-While the use of aggregate data and national coefficients imposes necessary constraints on precision, the methodology establishes a replicable framework for identifying spatial inequalities in carbon footprints.
+While the use of aggregate data and national coefficients imposes necessary constraints on precision, the methodology establishes a replicable framework for estimating spatial inequalities in carbon footprints.
 
 ## Use of Generative AI 
-Generative AI (Claude) was used during development as an editorial and programming assistant. It was used primarily to draft and refine CSS and HTML for layout and interactivity, improve narrative wording for clarity, and debug R code by suggesting fixes for syntax and rendering issues in the Quarto/Plotly workflow. All modeling decisions, analytical choices, and interpretation of results were made by the author, and any AI-suggested changes were reviewed and validated before inclusion.
+Generative AI (Claude) was used as an editorial and programming assistant: to build the project website’s HTML, CSS, and JavaScript, to write and debug the R scripts that prepare the data and figures, and to draft and refine narrative wording. The author is responsible for the modeling choices and interpretation.
 
 \newpage
 ## Works Consulted 
